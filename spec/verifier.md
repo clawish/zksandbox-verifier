@@ -36,8 +36,8 @@ proof format, image IDs or verify rules.
   - `"."` — main neutral API
   - `"./wasm"` — path/URL to the bundled `verifier.wasm` (bundler/`fetch` friendly)
   - `"./node"` — optional Node-only helper `loadBundledVerifier()`
-- Types: `index.d.ts` describing the public API (`Verifier`, `VerifyInputs`, `VerifyResult`,
-  `instantiateVerifier`, `loadBundledVerifier`).
+- Types: `index.d.ts` for the neutral API (`Verifier`, `VerifyInputs`, `VerifyResult`,
+  `instantiateVerifier`) and `node.d.ts` for the optional `./node` helper (`loadBundledVerifier`).
 - README documents install, browser/Node examples, inputs, result codes, and limitations.
 
 ## 3. Verification inputs

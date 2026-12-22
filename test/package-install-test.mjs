@@ -16,6 +16,7 @@ const EXPECTED_TAR_FILES = [
   'package/README.md',
   'package/index.d.ts',
   'package/index.mjs',
+  'package/node.d.ts',
   'package/node.mjs',
   'package/package.json',
   'package/verifier.mjs',
@@ -108,7 +109,7 @@ try {
   });
 
   const installed = path.join(clean, 'node_modules', '@zksandbox', 'verifier');
-  for (const rel of ['index.mjs', 'verifier.mjs', 'wasm.mjs', 'index.d.ts', 'node.mjs', 'verifier.wasm']) {
+  for (const rel of ['index.mjs', 'verifier.mjs', 'wasm.mjs', 'index.d.ts', 'node.d.ts', 'node.mjs', 'verifier.wasm']) {
     assert.ok(fs.existsSync(path.join(installed, rel)), `installed missing ${rel}`);
   }
   const neutralFiles = ['index.mjs', 'verifier.mjs', 'wasm.mjs'];

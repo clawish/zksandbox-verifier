@@ -68,8 +68,8 @@ protocol, receipt, or proof change.
 - `RESULT [wrapper]: PASS`.
 - `RESULT [node]: PASS (23/23, all VR-B1..B9 + MALFORMED/IO-B8 covered)`.
 - Clean `npm pack` + offline install `RESULT [package]: PASS` — tarball
-  `zksandbox-verifier-0.1.0.tgz`, 250,641 bytes, 12 files, sha256
-  `527a1b082b91eb401e5c531ad670945b732b4e5dbe3ef8623d2c96a354f17eb1`; clean install
+  `zksandbox-verifier-0.1.0.tgz`, 250,761 bytes, 13 files, sha256
+  `3526749ed7193cef19c766676e93b5bf91b27d30dede7d8a87043bd36bea6c40`; clean install
   accepted OK fixture and rejected tampered output as `VR-B6`.
 - `RESULT [browser]: PASS (23/23, all VR-B1..B9 + MALFORMED/IO-B8 covered)`.
 

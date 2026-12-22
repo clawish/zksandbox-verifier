@@ -31,7 +31,7 @@
       "default": "./wasm.mjs"
     },
     "./node": {
-      "types": "./index.d.ts",
+      "types": "./node.d.ts",
       "import": "./node.mjs",
       "default": "./node.mjs"
     }
@@ -41,6 +41,7 @@
     "verifier.mjs",
     "index.mjs",
     "index.d.ts",
+    "node.d.ts",
     "wasm.mjs",
     "wasm.d.mts",
     "node.mjs",
