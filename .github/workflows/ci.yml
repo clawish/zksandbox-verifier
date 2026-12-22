@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['20.x', '24.x']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Verify pinned verifier.wasm sha256/size and provenance
+        run: npm run verify-pin
+      - name: Bundle scan (imports=0, minimal exports, no prover markers)
+        run: npm run scan
+      - name: Wrapper contract tests (sources, validation, allocate/free)
+        run: npm run test:wrapper
+      - name: Node verifier matrix (OK, VR-B1..B9, MALFORMED, IO-B8)
+        run: npm run test:node
+      - name: Clean npm pack + install smoke (OK accept, tampered reject, files)
+        run: npm run test:package
+      - name: Browser verifier harness (same wasm in headless Chrome)
+        run: |
+          if ! command -v google-chrome >/dev/null && ! command -v google-chrome-stable >/dev/null && ! command -v chromium >/dev/null && ! command -v chromium-browser >/dev/null; then
+            echo "Chrome/Chromium is required for the browser harness (set CHROME=...)" >&2
+            exit 1
+          fi
+          npm run test:browser
+      - name: Package dry-run
+        run: npm pack --dry-run

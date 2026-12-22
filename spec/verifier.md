@@ -1,6 +1,6 @@
 # `@zksandbox/verifier` — package and API contract
 
-**Status:** 0.1 draft (2026-12-22). **License:** MIT.
+**Status:** 0.1 implemented 2026-12-22 (package prepared, not yet published). **License:** MIT.
 
 ## 1. Purpose and scope
 
