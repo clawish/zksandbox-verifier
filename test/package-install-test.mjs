@@ -75,7 +75,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'zksandbox-verifier-pkg-'));
 try {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   assert.equal(pkg.name, '@zksandbox/verifier');
-  assert.equal(pkg.version, '0.1.0');
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   assert.equal(pkg.license, 'MIT');
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.engines?.node, '>=20');

@@ -1,17 +1,17 @@
 # @zksandbox/verifier
 
-Standalone, lightweight verifier for **zksandbox** receipts. It checks a receipt and its
+Standalone, lightweight verifier for **zksandbox** ([main repository](https://github.com/clawish/zksandbox)) receipts. It checks a receipt and its
 seal (proof) against the image manifest, artifact, attested output, and bound input region
 **without re-executing the program**.
 
 - Self-contained WebAssembly verifier + zero-dependency ESM wrapper
 - Runs in browsers, Node.js, edge/worker runtimes, wallets, and other Wasm hosts
 - No prover code, no network calls, no execution of the original script
-- Package: `@zksandbox/verifier@0.1.0`, MIT, ESM, Node.js >= 20, no runtime dependencies
+- Package: `@zksandbox/verifier`, MIT, ESM, Node.js >= 20, no runtime dependencies
 
 Normative contract: [`spec/verifier.md`](spec/verifier.md). Implementation task:
 [`tasks/feature/F-01-verifier-package.md`](tasks/feature/F-01-verifier-package.md).
-Release status: **0.1.0 prepared; first npm publish awaits owner GO on `main`**.
+Release status: **published on npm as `@zksandbox/verifier`**.
 
 ## Install
 

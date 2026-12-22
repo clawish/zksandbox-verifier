@@ -1,6 +1,6 @@
 # `@zksandbox/verifier` — package and API contract
 
-**Status:** 0.1 implemented 2026-12-22 (package prepared, not yet published). **License:** MIT.
+**Status:** 0.1 implemented 2026-12-22; `0.1.0` published 2026-12-22, `0.1.1` (README link/docs) 2026-12-23. **License:** MIT.
 
 ## 1. Purpose and scope
 
@@ -21,7 +21,8 @@ proof format, image IDs or verify rules.
 ## 2. Package layout and metadata
 
 - npm name: **`@zksandbox/verifier`** (public, scope `@zksandbox`), initial version
-  **0.1.0**, license MIT, `type: module`, no runtime dependencies, `engines.node >= 20`.
+  **0.1.0** (published 2026-12-22), license MIT, `type: module`, no runtime dependencies,
+  `engines.node >= 20`.
 - `verifier.wasm` — the immutable verifier binary, vendored from
   `clawish/zksandbox` (`verifier/verifier.wasm`), initial pin:
   sha256 `3e1f19c39e9ac46a062717cf55c58edb242bca53670e86077a32f18b0ebb54a3` (739 KB).

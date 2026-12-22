@@ -6,5 +6,5 @@
   F-01a package + vendored wasm (`3e1f19c3…`, 756,004 B) + neutral wrapper/types/node
   helper/provenance; F-01b fixtures + Node/browser 23/23 matrices + wrapper and clean
   npm pack/install tests + bundle scan; F-01c pin check/CI/docs/publish workflow prep.
-  Package prepared, **not published** (owner GO + `main` required); no protocol/receipt
-  change.
+  Published to npm as `@zksandbox/verifier@0.1.0` (2026-12-22) and `0.1.1` (README
+  link/docs, 2026-12-23) via `main` publish workflow; no protocol/receipt change.
