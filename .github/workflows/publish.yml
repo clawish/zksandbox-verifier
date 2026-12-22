@@ -1,8 +1,9 @@
 name: publish
 
 # Publishes @zksandbox/verifier from main when package.json's version is new.
-# Uses GitHub Actions OIDC Trusted Publishing (id-token: write) with npm
-# provenance and public access; no long-lived NPM_TOKEN secret is used.
+# Uses the NPM_TOKEN repository secret when present, otherwise GitHub Actions
+# OIDC Trusted Publishing (id-token: write); both publish with npm provenance
+# and public access.
 # A main merge with no version bump publishes nothing. Owner GO is required
 # before the first publish.
 
@@ -35,6 +36,8 @@ jobs:
       - name: Package dry-run (what will be published)
         run: npm pack --dry-run
       - name: Publish @zksandbox/verifier if version is new
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
           NAME="@zksandbox/verifier"
@@ -43,6 +46,10 @@ jobs:
             echo "$NAME@$VER already on npm — skip"
             exit 0
           fi
-          unset NODE_AUTH_TOKEN
-          echo "publishing $NAME@$VER via npm Trusted Publishing (OIDC)"
+          if [ -n "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "publishing $NAME@$VER with NPM_TOKEN secret"
+          else
+            unset NODE_AUTH_TOKEN
+            echo "publishing $NAME@$VER via npm Trusted Publishing (OIDC)"
+          fi
           npm publish --provenance --access public
