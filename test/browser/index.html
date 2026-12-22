@@ -1,0 +1,109 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>zksandbox verifier browser harness</title>
+<pre id="result">PENDING</pre>
+<script type="module">
+import { instantiateVerifier } from '/index.mjs';
+import { buildCases, REQUIRED_VR } from '/test-cases.mjs';
+
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+function b64(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+function hex(bytes) {
+  let s = '';
+  for (const b of bytes) s += b.toString(16).padStart(2, '0');
+  return s;
+}
+async function imageId(manifestBytes) {
+  const prefix = enc.encode('zksandbox/image/v1\0');
+  const buf = new Uint8Array(prefix.length + manifestBytes.length);
+  buf.set(prefix); buf.set(manifestBytes, prefix.length);
+  return hex(new Uint8Array(await crypto.subtle.digest('SHA-384', buf)));
+}
+async function withReceiptForManifest(fixture, manifestBytes) {
+  const obj = JSON.parse(dec.decode(fixture.receipt));
+  obj.image_id = await imageId(manifestBytes);
+  return { ...fixture, manifest: manifestBytes, receipt: enc.encode(JSON.stringify(obj)) };
+}
+async function extraCases(ok) {
+  const out = [];
+  const v01 = await loadFixture('v01');
+  out.push({ name: 'accept real V-01 A=20 receipt/seal', expected: 'OK', inputs: v01 });
+  out.push({
+    name: 'MALFORMED non-canonical manifest',
+    expected: 'MALFORMED',
+    inputs: await withReceiptForManifest(ok, enc.encode('{')),
+  });
+  const manifestObj = JSON.parse(dec.decode(ok.manifest));
+  const vk = Uint8Array.from(manifestObj.backend.verifying_key.match(/../g).map((h) => parseInt(h, 16)));
+  vk[vk.length - 7] = 1;
+  manifestObj.backend.verifying_key = hex(vk);
+  const ioManifest = enc.encode(JSON.stringify(manifestObj));
+  out.push({
+    name: 'IO-B8 unsupported verifying-key profile',
+    expected: 'IO-B8',
+    inputs: await withReceiptForManifest(ok, ioManifest),
+  });
+  return out;
+}
+async function loadFixture(name) {
+  const names = [
+    ['manifest', '/fixtures/' + name + '/manifest.json'],
+    ['receipt', '/fixtures/' + name + '/receipt.json'],
+    ['artifact', '/fixtures/' + name + '/artifact.bin'],
+    ['output', '/fixtures/' + name + '/output.bin'],
+    ['region', '/fixtures/' + name + '/region.bin'],
+  ];
+  const out = {};
+  for (const [key, url] of names) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('fetch ' + url + ': ' + r.status);
+    out[key] = new Uint8Array(await r.arrayBuffer());
+  }
+  return out;
+}
+async function main() {
+  const wasmResp = await fetch('/verifier.wasm');
+  if (!wasmResp.ok) throw new Error('fetch verifier.wasm: ' + wasmResp.status);
+  const verifier = await instantiateVerifier(wasmResp);
+  const ok = await loadFixture('ok');
+  const fault = await loadFixture('internal_fault');
+  const cases = [...buildCases(ok, fault), ...(await extraCases(ok))];
+  let failed = 0;
+  const seen = new Set();
+  const lines = [];
+  for (const c of cases) {
+    let r;
+    try {
+      r = verifier.verify(c.inputs);
+    } catch (e) {
+      r = { code: 'THREW', message: String(e) };
+    }
+    seen.add(r.code);
+    if (r.code !== c.expected || r.ok !== (c.expected === 'OK')) {
+      failed++;
+      lines.push(`FAIL [browser] ${c.name}: expected=${c.expected} got=${r.code} ok=${r.ok} message=${r.message}`);
+    } else {
+      lines.push(`ok   [browser] ${c.name} -> ${r.code}`);
+    }
+  }
+  for (const code of [...REQUIRED_VR, 'MALFORMED', 'IO-B8']) {
+    if (!seen.has(code)) { failed++; lines.push(`FAIL [browser] matrix missing ${code}`); }
+  }
+  if (failed) lines.push(`RESULT [browser]: FAIL (${cases.length - failed}/${cases.length})`);
+  else lines.push(`RESULT [browser]: PASS (${cases.length}/${cases.length}, all VR-B1..B9 + MALFORMED/IO-B8 covered)`);
+  const result = { label: 'browser', total: cases.length, failed, lines };
+  document.getElementById('result').textContent = 'BASE64:' + b64(enc.encode(JSON.stringify(result)));
+  window.__VERIFIER_DONE = result;
+}
+main().catch((e) => {
+  const lines = [`FAIL [browser] harness error: ${e && e.stack || e}`];
+  const result = { label: 'browser', total: 0, failed: 1, lines };
+  document.getElementById('result').textContent = 'BASE64:' + b64(enc.encode(JSON.stringify(result)));
+});
+</script>
