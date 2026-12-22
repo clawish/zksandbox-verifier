@@ -1,0 +1,66 @@
+{
+  "name": "@zksandbox/verifier",
+  "version": "0.1.0",
+  "description": "Standalone lightweight verifier for zksandbox receipts and seals",
+  "license": "MIT",
+  "author": "zksandbox",
+  "homepage": "https://github.com/clawish/zksandbox-verifier#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clawish/zksandbox-verifier.git"
+  },
+  "bugs": {
+    "url": "https://github.com/clawish/zksandbox-verifier/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./index.mjs",
+  "module": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "default": "./index.mjs"
+    },
+    "./wasm": {
+      "types": "./wasm.d.mts",
+      "import": "./wasm.mjs",
+      "default": "./wasm.mjs"
+    },
+    "./node": {
+      "types": "./index.d.ts",
+      "import": "./node.mjs",
+      "default": "./node.mjs"
+    }
+  },
+  "files": [
+    "verifier.wasm",
+    "verifier.mjs",
+    "index.mjs",
+    "index.d.ts",
+    "wasm.mjs",
+    "wasm.d.mts",
+    "node.mjs",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "PROVENANCE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "verify-pin": "node scripts/verify-wasm-pin.mjs",
+    "scan": "node scripts/bundle-scan.mjs verifier.wasm",
+    "test:wrapper": "node test/wrapper-test.mjs",
+    "test:node": "node test/node-test.mjs",
+    "test:browser": "node test/browser-test.mjs",
+    "test:package": "node test/package-install-test.mjs",
+    "test": "node scripts/verify-wasm-pin.mjs && node scripts/bundle-scan.mjs verifier.wasm && node test/wrapper-test.mjs && node test/node-test.mjs && node test/package-install-test.mjs && node test/browser-test.mjs",
+    "verify-package": "node test/package-install-test.mjs",
+    "prepack": "node scripts/verify-wasm-pin.mjs && node scripts/bundle-scan.mjs verifier.wasm"
+  }
+}

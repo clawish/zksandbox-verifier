@@ -1,0 +1,16 @@
+@zksandbox/verifier
+Copyright (c) 2026 Clawish
+Licensed under the MIT License (see LICENSE).
+
+This package vendors the F-08 verifier WebAssembly binary and test fixtures from
+the zksandbox project (https://github.com/clawish/zksandbox, commit
+7ae17d6d98a70d0592ca5c74a65f4112c9307054e28fb711484952d70d827235), licensed
+under the MIT License. The binary is shipped unmodified:
+
+  verifier/verifier.wasm
+  size:   756,004 bytes
+  sha256: 3e1f19c39e9ac46a062717cf55c58edb242bca53670e86077a32f18b0ebb54a3
+
+The neutral JavaScript wrapper, TypeScript declarations, and package metadata are
+derived from the zksandbox verifier wrapper contract. See PROVENANCE.md for the
+pin, source locations, and verification steps.
